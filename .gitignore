@@ -1,154 +1,142 @@
-# ============================================================
-#  KiruAi — .gitignore
-#  Place this at: cyber-defense-platform/.gitignore
-# ============================================================
-
-
-# ── Python ───────────────────────────────────────────────────
+# ─────────────────────────────────────────────
+# PYTHON
+# ─────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *$py.class
-*.so
-*.pyd
 *.pyo
-
-# ── Virtual Environments ─────────────────────────────────────
-venv/
-.venv/
-env/
-.env/
-ENV/
-backend/venv/
-backend/.venv/
-
-# ── Distribution / Build ─────────────────────────────────────
-build/
-dist/
-*.egg-info/
+*.pyd
+.Python
 *.egg
-.eggs/
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
 wheels/
-MANIFEST
-pip-log.txt
-pip-delete-this-directory.txt
 
-# ── Environment Variables (CRITICAL — never commit secrets) ──
+# ─────────────────────────────────────────────
+# VIRTUAL ENVIRONMENTS
+# ─────────────────────────────────────────────
+.venv/
+venv/
+venv3.11/
+env/
+ENV/
+.env.bak
+.venv.bak
+
+# ─────────────────────────────────────────────
+# ENVIRONMENT / SECRETS  ← most critical
+# ─────────────────────────────────────────────
 .env
 .env.local
 .env.production
 .env.staging
-backend/.env
-frontend/.env
-frontend/.env.local
-frontend/.env.production
+!.env.example
 
-# ── Runtime Data ─────────────────────────────────────────────
-backend/data/incidents.json
-backend/data/*.json
-# .gitkeep stays tracked (keeps the data/ folder in repo)
-!backend/data/.gitkeep
 
-# ── Logs ─────────────────────────────────────────────────────
-*.log
-logs/
-backend/logs/
 
-# ── Testing / Coverage ───────────────────────────────────────
+# ─────────────────────────────────────────────
+# SHAP BACKGROUND TENSORS
+# ─────────────────────────────────────────────
+backend/background_samples/*.pt
+backend/background_samples/*.npy
+!backend/background_samples/.gitkeep
+
+# ─────────────────────────────────────────────
+# DATASETS  ← never commit training data
+# ─────────────────────────────────────────────
+datasets/
+data/
+*.zip
+*.tar.gz
+*.tar
+*.gz
+
+# ─────────────────────────────────────────────
+# PYTEST / COVERAGE
+# ─────────────────────────────────────────────
 .pytest_cache/
 .coverage
-.coverage.*
 htmlcov/
-.tox/
-.nox/
-nosetests.xml
 coverage.xml
-*.cover
+*.coveragerc
+nosetests.xml
+test-results/
 
-# ── Type Checking ────────────────────────────────────────────
-.mypy_cache/
-.dmypy.json
-.pyre/
-
-# ── Jupyter ──────────────────────────────────────────────────
-.ipynb_checkpoints
+# ─────────────────────────────────────────────
+# JUPYTER NOTEBOOKS (Dev 1's training artifacts)
+# ─────────────────────────────────────────────
+.ipynb_checkpoints/
 *.ipynb
 
-# ── Frontend — Node / React ──────────────────────────────────
+# ─────────────────────────────────────────────
+# NODE / FRONTEND (for when frontend dev adds their folder)
+# ─────────────────────────────────────────────
 frontend/node_modules/
+frontend/.next/
 frontend/dist/
 frontend/build/
 frontend/.cache/
+frontend/.vite/
 frontend/coverage/
-frontend/.parcel-cache/
-*.tsbuildinfo
+frontend/.env
+frontend/.env.local
+frontend/.env.production
+!frontend/.env.example
 
-# ── Frontend — Package lock (keep package-lock.json tracked) ─
-# Uncomment below only if you want to ignore lock file
-# frontend/package-lock.json
-
-# ── Docker ───────────────────────────────────────────────────
+# ─────────────────────────────────────────────
+# DOCKER
+# ─────────────────────────────────────────────
 .dockerignore
-docker-compose.override.yml
 
-# ── EC2 / SSH / Deployment ───────────────────────────────────
-*.pem
-*.key
-*.crt
-*.cer
-deploy/
-.terraform/
-terraform.tfstate
-terraform.tfstate.backup
-
-# ── OS — macOS ───────────────────────────────────────────────
+# ─────────────────────────────────────────────
+# OS FILES
+# ─────────────────────────────────────────────
 .DS_Store
-.AppleDouble
-.LSOverride
+.DS_Store?
 ._*
 .Spotlight-V100
 .Trashes
-.fseventsd
-
-# ── OS — Windows ─────────────────────────────────────────────
-Thumbs.db
 ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-*.lnk
-*.stackdump
+Thumbs.db
+desktop.ini
 
-# ── OS — Linux ───────────────────────────────────────────────
-*~
-.fuse_hidden*
-.directory
-.Trash-*
-.nfs*
-
-# ── IDE — VS Code ────────────────────────────────────────────
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-.history/
-
-# ── IDE — PyCharm / JetBrains ────────────────────────────────
+# ─────────────────────────────────────────────
+# IDE / EDITORS
+# ─────────────────────────────────────────────
+.vscode/
 .idea/
-*.iml
-*.ipr
-*.iws
-out/
-
-# ── IDE — Cursor ─────────────────────────────────────────────
-.cursor/
-
-# ── Misc ─────────────────────────────────────────────────────
-*.bak
-*.tmp
 *.swp
 *.swo
-.python-version
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sublime-project
+*.sublime-workspace
 
-backend/models
+# ─────────────────────────────────────────────
+# LOGS
+# ─────────────────────────────────────────────
+*.log
+logs/
+log/
 
-__pycache__/
-*.pyc
-.env
+# ─────────────────────────────────────────────
+# MISC ARTIFACTS
+# ─────────────────────────────────────────────
+*.pkl
+*.pickle
+temp/
+tmp/
+.temp/
+sample_images/
+test_outputs/
