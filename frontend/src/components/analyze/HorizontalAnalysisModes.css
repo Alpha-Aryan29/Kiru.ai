@@ -1,0 +1,21 @@
+/* Simplified styles - horizontal scroll removed in favor of grid layout */
+
+/* Optional: Add any custom animations or effects here */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Responsive refinements if needed */
+@media (max-width: 768px) {
+  /* Cards will automatically reflow to single column via CSS grid */
+}
+
+@media (max-width: 480px) {
+  /* Same responsive behavior */
+}

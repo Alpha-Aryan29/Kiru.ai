@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FishNet Scanner</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="header">
+    <div class="logo-container">
+      <img src="kiru_logo_2.png" alt="FishNet Logo" class="logo-img">
+    </div>
+    <h1>Fish<span>Net</span></h1>
+  </div>
+
+  <div class="status-card">
+    <div class="status-row">
+      <span class="status-label">Protection</span>
+      <span class="status-value" id="statusText">Loading...</span>
+    </div>
+    <div class="status-row">
+      <span class="status-label">API Status</span>
+      <span class="status-value" id="apiStatus">Checking...</span>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-box">
+      <div class="stat-number stat-total" id="totalThreats">-</div>
+      <div class="stat-label">Total Threats</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number stat-today" id="todayThreats">-</div>
+      <div class="stat-label">Today</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number stat-high" id="highRisk">-</div>
+      <div class="stat-label">High Risk</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number stat-medium" id="mediumRisk">-</div>
+      <div class="stat-label">Medium Risk</div>
+    </div>
+  </div>
+
+  <button class="toggle-btn active" id="toggleBtn">🛡️ Protection Active</button>
+  <button class="scan-btn" id="scanBtn">🔍 Scan This Page</button>
+
+  <div id="loaderMsg" class="loader-msg hidden">Analyzing content…</div>
+  
+  <div id="resultCard" class="result-card hidden">
+    <div class="result-header">
+      <div id="verdictBadge" class="verdict-badge verdict-safe">Safe</div>
+      <div class="score-box">Risk: <span id="riskScore">0</span></div>
+    </div>
+    <div id="explanationText" class="evidence-text">No threats detected.</div>
+  </div>
+
+  <!-- ── Campaign Intelligence Card ──────────────────────────────── -->
+  <div id="campaignCard" class="campaign-card hidden">
+    <div class="campaign-header">
+      <span class="campaign-pulse"></span>
+      <span class="campaign-title">🎯 Active Campaign Detected</span>
+      <span id="campaignCount" class="campaign-count-badge"></span>
+    </div>
+
+    <div class="campaign-id-row">
+      <span class="campaign-field-label">Campaign</span>
+      <span id="campaignId" class="campaign-id-value">#—</span>
+      <span id="campaignStage" class="campaign-stage-pill">Active</span>
+    </div>
+
+    <div class="campaign-chain-row">
+      <span class="campaign-field-label">Attack Chain</span>
+      <span id="campaignChain" class="campaign-chain-value">—</span>
+    </div>
+
+    <div class="campaign-meta-grid">
+      <div class="campaign-meta-item">
+        <div class="campaign-meta-val" id="campaignFirstSeen">—</div>
+        <div class="campaign-meta-key">First Seen</div>
+      </div>
+      <div class="campaign-meta-item">
+        <div class="campaign-meta-val" id="campaignScans">—</div>
+        <div class="campaign-meta-key">Incidents</div>
+      </div>
+      <div class="campaign-meta-item">
+        <div class="campaign-meta-val" id="campaignRisk">—</div>
+        <div class="campaign-meta-key">Avg Risk</div>
+      </div>
+      <div class="campaign-meta-item">
+        <div class="campaign-meta-val" id="campaignLastSeen">—</div>
+        <div class="campaign-meta-key">Last Seen</div>
+      </div>
+    </div>
+
+    <div id="campaignSignals" class="campaign-signals"></div>
+
+    <a id="campaignViewLink" href="http://localhost:5173/incidents" target="_blank" rel="noopener" class="campaign-view-link">
+      View Full Campaign Intelligence →
+    </a>
+  </div>
+  <!-- ─────────────────────────────────────────────────────────────── -->
+
+  <div id="errorMsg" class="evidence-text hidden" style="color: #ef4444; text-align: center;"></div>
+
+  <a href="http://localhost:5173/dashboard" target="_blank" rel="noopener" class="dashboard-link">
+    📊 Open Dashboard
+  </a>
+  <a href="http://localhost:5173/analyze" target="_blank" rel="noopener" class="dashboard-link">
+    🧠 Analyze Content
+  </a>
+  <a href="http://localhost:5173/incidents" target="_blank" rel="noopener" class="dashboard-link">
+    ⚠️ View Incidents
+  </a>
+
+  <script src="popup.js"></script>
+</body>
+</html>

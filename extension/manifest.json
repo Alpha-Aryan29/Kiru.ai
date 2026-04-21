@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "FishNet - Threat Scanner",
+  "version": "1.1",
+  "description": "Real-time threat detection for emails and messages. Scans Gmail, Outlook, WhatsApp Web, and any web page for phishing, deepfakes, and AI-generated threats.",
+  "icons": {
+    "16": "kiru_logo_2.png",
+    "32": "kiru_logo_2.png",
+    "48": "kiru_logo_2.png",
+    "128": "kiru_logo_2.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "notifications",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "https://lindsey-unrepeatable-antonina.ngrok-free.dev/*",
+    "https://mail.google.com/*",
+    "https://outlook.live.com/*",
+    "https://outlook.office.com/*",
+    "https://web.whatsapp.com/*",
+    "https://mail.yahoo.com/*",
+    "https://teams.microsoft.com/*",
+    "<all_urls>",
+    "https://submedian-noncoherent-hellen.ngrok-free.dev/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Analyze with FishNet",
+    "default_icon": {
+      "16": "kiru_logo_2.png",
+      "32": "kiru_logo_2.png",
+      "48": "kiru_logo_2.png",
+      "128": "kiru_logo_2.png"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src http://localhost:8000 http://localhost:5173 https://*.ngrok-free.dev https://lindsey-unrepeatable-antonina.ngrok-free.dev;"
+  }
+}

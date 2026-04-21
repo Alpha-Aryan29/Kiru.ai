@@ -1,0 +1,97 @@
+# ------------------------------------------------------------------
+#  FishNet -- requirements.txt
+#  Loose, Universal Setup
+# ------------------------------------------------------------------
+
+# =========================
+# Web Framework
+# =========================
+fastapi>=0.115.0
+uvicorn[standard]
+python-multipart
+
+# =========================
+# Config / Validation
+# =========================
+python-dotenv
+pydantic>=2.0.0
+pydantic-settings
+
+# =========================
+# LangChain Ecosystem
+# =========================
+langchain>=0.3.0
+langchain-groq
+langchain-nvidia-ai-endpoints
+
+# =========================
+# LLM / API Clients
+# =========================
+openai
+groq
+
+# =========================
+# HTTP Clients
+# =========================
+httpx
+requests
+
+# =========================
+# URL / Validation Utilities
+# =========================
+tldextract
+validators
+
+# =========================
+# Data / Numerics
+# =========================
+numpy>=1.26.0,<3.0.0
+pandas
+python-dateutil
+
+# =========================
+# Machine Learning
+# =========================
+scikit-learn
+scipy
+shap
+numba
+
+# =========================
+# Deep Learning / Transformers
+# =========================
+torch
+transformers
+tokenizers
+huggingface_hub
+safetensors
+
+# =========================
+# Image Processing
+# =========================
+Pillow
+
+# =========================
+# Database / ORM
+# =========================
+SQLAlchemy
+
+# =========================
+# Async / Networking (light pinning)
+# =========================
+aiohttp
+
+# =========================
+# Utilities
+# =========================
+rich
+tqdm
+typer
+filelock
+fsspec
+
+# =========================
+# Payments
+# =========================
+razorpay==1.4.2
+twilio

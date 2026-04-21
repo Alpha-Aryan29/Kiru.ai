@@ -1,0 +1,16 @@
+{
+  "short_name": "FishNet",
+  "name": "FishNet Threat Analysis Platform",
+  "description": "AI-powered cyber defense and threat analysis platform.",
+  "icons": [
+    {
+      "src": "/kiru logo 2.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#f8fafc"
+}
